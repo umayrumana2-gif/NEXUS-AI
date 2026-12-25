@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS AI | Create Account</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='signup.css') }}">
+</head>
+
+<body>
+
+<div class="signup-page">
+
+    <div class="signup-card">
+
+        <div class="signup-logo">NEXUS<span>AI</span></div>
+        <p class="top-text">CREATE YOUR AI ACCESS ACCOUNT</p>
+
+        <div class="signup-heading">
+            <h1>Create Account</h1>
+            <p>Join NEXUS AI and experience intelligent gesture control.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('auth.signup') }}">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text"
+                       name="full_name"
+                       placeholder="Enter your full name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password"
+                       name="password"
+                       placeholder="Create a password (minimum 8 characters)"
+                       minlength="8"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password"
+                       name="confirm_password"
+                       placeholder="Confirm your password"
+                       required>
+            </div>
+
+            <button type="submit" class="create-btn">
+                CREATE ACCOUNT
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}">Login</a>
+        </div>
+
+        <div class="footer-text">
+            SECURE AI ACCESS | NEXUS AI
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

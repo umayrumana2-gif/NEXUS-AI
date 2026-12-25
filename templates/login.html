@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS AI | Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='auth.css') }}">
+</head>
+
+<body>
+
+<div class="ambient-light"></div>
+<div class="particles" id="particles"></div>
+
+<main class="login-container">
+
+    <!-- LEFT SIDE: IRON MAN -->
+
+    <section class="hero-section">
+
+        <div class="brand">
+            <span class="brand-icon">✦</span>
+            NEXUS <span class="brand-ai">AI</span>
+        </div>
+
+        <div class="hero-content">
+
+            <div class="image-area">
+
+                <div class="energy-ring ring-one"></div>
+                <div class="energy-ring ring-two"></div>
+                <div class="energy-ring ring-three"></div>
+
+                <div class="image-glow"></div>
+
+                <img
+                    src="{{ url_for('static', filename='images/new_img.jpeg') }}"
+                    alt="NEXUS AI Iron Man"
+                    class="ironman-image"
+                >
+
+            </div>
+
+            <div class="hero-heading">
+                <h1>CONTROL YOUR<br>
+                    <span>DIGITAL WORLD.</span>
+                </h1>
+
+                <p>
+                    Experience the future of intelligent computing.
+                    Control your PC with the power of AI gestures.
+                </p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-light"></span>
+                NEXUS AI SYSTEM ONLINE
+            </div>
+
+        </div>
+
+        <div class="hero-footer">
+            <span>POWERED BY ARTIFICIAL INTELLIGENCE</span>
+            <span>VERSION 2.0</span>
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE: LOGIN FORM -->
+
+    <section class="form-section">
+
+        <div class="login-card">
+
+            <div class="card-header">
+                <div class="mini-logo">N</div>
+
+                <div>
+                    <h3>NEXUS AI</h3>
+                    <span>SECURE ACCESS PORTAL</span>
+                </div>
+
+                <div class="secure-label">● SECURE</div>
+            </div>
+
+            <div class="welcome">
+                <span class="welcome-small">WELCOME BACK</span>
+
+                <h2>Login to <span>NEXUS.</span></h2>
+
+                <p>Enter your credentials to continue.</p>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('auth.login') }}">
+
+                <div class="form-group">
+
+                    <label for="email">EMAIL ADDRESS</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">PASSWORD</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">⌑</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword()">
+                            SHOW
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="login-button">
+
+                    <span>LOGIN TO NEXUS AI</span>
+
+                    <span class="button-arrow">→</span>
+
+                </button>
+
+            </form>
+
+
+            <div class="signup-area">
+
+                <span>DON'T HAVE AN ACCOUNT?</span>
+
+                <a href="{{ url_for('auth.signup') }}">
+                    CREATE ACCOUNT <span>↗</span>
+                </a>
+
+            </div>
+
+
+            <div class="card-bottom">
+                <span>© 2026 NEXUS AI</span>
+                <span>ALL SYSTEMS PROTECTED</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+    // SHOW / HIDE PASSWORD
+
+    function togglePassword() {
+
+        const password = document.getElementById("password");
+        const button = document.querySelector(".show-password");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "HIDE";
+        } else {
+            password.type = "password";
+            button.textContent = "SHOW";
+        }
+
+    }
+
+
+    // FLOATING PARTICLES
+
+    const particles = document.getElementById("particles");
+
+    for (let i = 0; i < 55; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.top = Math.random() * 100 + "%";
+
+        particle.style.animationDelay =
+            Math.random() * 8 + "s";
+
+        particle.style.animationDuration =
+            (5 + Math.random() * 8) + "s";
+
+        particles.appendChild(particle);
+
+    }
+
+</script>
+
+</body>
+</html>
